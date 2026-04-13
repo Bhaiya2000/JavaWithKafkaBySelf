@@ -1,0 +1,17 @@
+package com.kafkajava.order_service.functions;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.function.Consumer;
+
+@Configuration
+public class NotifyService {
+
+    @Bean
+    public Consumer<String> consumeAck(){
+        return  (str) ->{
+            System.out.println(str);
+        };
+    }
+}

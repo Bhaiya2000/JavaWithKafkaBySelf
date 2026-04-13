@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/orderservice
+    username: root
+    password: Radhakrishna@2000
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  cloud:
+    function:
+      definition: consumeAck
+
+    stream:
+      kafka:
+        binder:
+          brokers: localhost:9092
+
+      bindings:
+
+        # Producer (order created event)
+        orderCreatedEvent-out-0:
+          destination: order.created
+          contentType: application/json
+          group: ${spring.application.name}
+
+        # Consumer (acknowledgement)
+        consumeAck-in-0:
+          destination: order.ack
+          contentType: application/json
+          group: ${spring.application.name}
+
+server:
+  port: 8082
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  info:
+    env:
+      enabled: true
+  endpoint:
+    shutdown:
+      enabled: true
